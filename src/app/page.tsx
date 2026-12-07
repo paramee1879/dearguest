@@ -1,12 +1,29 @@
-import { site } from "@/config/site";
+import { Hero } from "@/components/landing/Hero";
+import { OccasionCards } from "@/components/landing/OccasionCards";
+import { Process } from "@/components/landing/Process";
+import { Designs } from "@/components/landing/Designs";
+import { SampleInvitation } from "@/components/landing/SampleInvitation";
+import { Packages } from "@/components/landing/Packages";
+import { Faq } from "@/components/landing/Faq";
+import { Contact } from "@/components/landing/Contact";
+import { Footer } from "@/components/landing/Footer";
+import { BottomNav } from "@/components/landing/BottomNav";
 
-// Temporary page. The full landing page arrives in design/landing-page.
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-      <h1 className="font-display text-6xl font-normal leading-none sm:text-8xl">{site.name}</h1>
-      <p className="font-display text-2xl text-muted">{site.tagline}</p>
-      <p className="max-w-md font-light text-muted">Our new website is on its way.</p>
-    </main>
+    <>
+      <main className="flex-1">
+        <Hero />
+        <OccasionCards />
+        <Process />
+        <Designs />
+        <SampleInvitation />
+        <Packages />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+      <BottomNav />
+    </>
   );
 }
