@@ -27,6 +27,18 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Database setup (Supabase)
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. In **SQL Editor**, run each file in `supabase/migrations/` in number order.
+3. Optional: run `supabase/seed.sql` to add a sample invitation.
+4. From **Project Settings → API Keys**, copy the project URL and a **secret key** (`sb_secret_...`)
+   into `.env.local` as `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (and later into Vercel → Settings →
+   Environment Variables). Older projects can use the legacy `service_role` key as `SUPABASE_SERVICE_ROLE_KEY`.
+
+All tables have Row Level Security switched on with no public policies, so the browser can't touch
+the data directly. Only our server code, using the secret key, reads and writes it.
+
 ## Scripts
 
 | Command             | What it does |
